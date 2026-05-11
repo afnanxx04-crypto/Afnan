@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer City | Premium Arena Booking</title>
+    <meta name="description"
+        content="Book your premium soccer turf, gaming zone, and pool slots at Soccer City. Experience state-of-the-art facilities with instant online booking.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="logo" onclick="goHome()">SOCCER <span>CITY</span></a>
+        <div class="nav-tag">Premium Sports & Gaming</div>
+    </nav>
+
+    <div class="breadcrumb" id="breadcrumb">
+        <span onclick="goHome()">Home</span>
+        <span class="sep" id="sep-1" style="display:none">›</span>
+        <span id="bc-category" style="display:none"></span>
+        <span class="sep" id="sep-2" style="display:none">›</span>
+        <span class="active" id="bc-activity" style="display:none"></span>
+    </div>
+
+    <main class="container">
+        <!-- ══ HOME PAGE ══ -->
+        <div class="page active" id="page-home">
+            <header class="hero">
+                <h1>SOCCER<br><span>CITY</span></h1>
+                <p>Experience the city's most premium sports and gaming destination. High-end turf, pro consoles, and
+                    luxury billiards.</p>
+            </header>
+
+            <div class="card-grid">
+                <div class="card" onclick="goToPage('game-zone')">
+                    <div class="card-content">
+                        <h2>Game Zone</h2>
+                        <p>PS5 Multiplayer & 8-Ball Pool. High-end consoles with 4K OLED screens.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">From ₹60/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="goToPage('turf')">
+                    <div class="card-content">
+                        <h2>Turf</h2>
+                        <p>Pro-grade artificial turf for Cricket & Football.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">₹1000/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ GAME ZONE SUB-PAGE ══ -->
+        <div class="page" id="page-game-zone">
+            <header class="hero">
+                <h1>GAME <span>ZONE</span></h1>
+                <p>Pick your challenge. Whether it's digital mastery or pocketing the 8-ball, we've got you covered.</p>
+            </header>
+
+            <div class="card-grid">
+                <div class="card" onclick="openBooking('playstation')">
+                    <div class="card-content">
+                        <h2>PlayStation 5</h2>
+                        <p>Up to 4 players. All the latest titles in glorious 4K.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">₹60/controller/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openBooking('pool')">
+                    <div class="card-content">
+                        <h2>8-Ball Pool</h2>
+                        <p>Professional grade table with premium black felt.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">₹140/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ TURF SUB-PAGE ══ -->
+        <div class="page" id="page-turf">
+            <header class="hero">
+                <h1>ELITE <span>TURF</span></h1>
+                <p>Our premium turf is designed for high-intensity games. One ground, multiple sports.</p>
+            </header>
+
+            <div class="card-grid">
+                <div class="card" onclick="openBooking('cricket')">
+                    <div class="card-content">
+                        <h2>Box Cricket</h2>
+                        <p>Perfect for fast-paced box cricket matches with friends.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">₹1000/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openBooking('football')">
+                    <div class="card-content">
+                        <h2>5-A-Side Football</h2>
+                        <p>High-traction turf for ultimate control and speed.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price-tag">₹1000/hr</span>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ BOOKING ENGINE ══ -->
+        <div class="page" id="page-booking">
+            <div class="booking-container">
+                <div class="form-header">
+                    <div class="form-icon" id="bk-icon">🎮</div>
+                    <div>
+                        <h2 id="bk-title">PlayStation 5</h2>
+                        <p id="bk-subtitle">Instant Reservation</p>
+                    </div>
+                </div>
+
+                <!-- Controllers (PS Only) -->
+                <div class="section" id="section-controllers" style="display:none">
+                    <label class="section-label">Number of Controllers</label>
+                    <div class="options-grid">
+                        <button class="option-btn selected" onclick="setControllers(1)">1</button>
+                        <button class="option-btn" onclick="setControllers(2)">2</button>
+                        <button class="option-btn" onclick="setControllers(3)">3</button>
+                        <button class="option-btn" onclick="setControllers(4)">4</button>
+                    </div>
+                </div>
+
+                <!-- Date Selection -->
+                <div class="section">
+                    <label class="section-label">Select Date</label>
+                    <input type="date" id="date-input" onchange="renderSlots()">
+                </div>
+
+                <!-- Slots Selection -->
+                <div class="section">
+                    <label class="section-label">Available Slots (30 min each)</label>
+                    <div class="slots-grid" id="slots-grid">
+                        <!-- Slots will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Personal Details -->
+                <div class="section">
+                    <label class="section-label">Your Details</label>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                        <input type="text" id="user-name" placeholder="Full Name">
+                        <input type="tel" id="user-phone" placeholder="Phone Number">
+                    </div>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="summary-box">
+                    <div class="summary-row"><span>Activity</span><span id="sum-activity">-</span></div>
+                    <div class="summary-row"><span>Duration</span><span id="sum-duration">0 min</span></div>
+                    <div class="summary-row" id="sum-ctrl-row" style="display:none"><span>Controllers</span><span
+                            id="sum-ctrl">-</span></div>
+                    <div class="summary-row summary-total"><span>Total Amount</span><span id="sum-total">₹0</span></div>
+                </div>
+
+                <button class="btn-primary" onclick="confirmBooking()">CONFIRM BOOKING</button>
+            </div>
+        </div>
+
+        <!-- ══ SUCCESS PAGE ══ -->
+        <div class="page" id="page-success">
+            <div class="hero">
+                <h1>BOOKING <span>SUCCESSFUL</span></h1>
+                <p>See you at the arena! Your ticket is ready.</p>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header">
+                    <h2 style="color:var(--primary); font-size: 2rem;">SOCCER CITY</h2>
+                    <p style="color:#888; font-size: 0.8rem; letter-spacing: 3px;">OFFICIAL TICKET</p>
+                </div>
+
+                <div id="ticket-content">
+                    <!-- Ticket details injected here -->
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="font-size: 0.7rem; color: #999; margin-bottom: 1rem;">PLEASE SHOW THIS TICKET AT THE
+                        RECEPTION</p>
+                    <button class="option-btn" onclick="goHome()"
+                        style="width: 100%; border-color: #ddd; color: #333;">BOOK ANOTHER SLOT</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
